@@ -73,5 +73,11 @@ if ($Only -ne "DirectML") {
 if ($Zip) {
     $iscc = Join-Path $env:LOCALAPPDATA "Programs\Inno Setup 6\ISCC.exe"
     if (-not (Test-Path $iscc)) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
-    foreach ($e in "DirectML", "NVIDIA") { & $iscc /Q "/DEdition=$e" installer\CaptureSmooth.iss }
+    foreach ($e in "DirectML", "NVIDIA") {
+        & $iscc /Q "/DEdition=$e" installer\CaptureSmooth.iss
+        if ($LASTEXITCODE) { throw "installateur $e" }
+    }
+    # One-click installer: detects the card and downloads the right edition above from the release (hashes inside).
+    & $iscc /Q installer\Setup.iss
+    if ($LASTEXITCODE) { throw "installateur unique" }
 }

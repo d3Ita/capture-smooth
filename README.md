@@ -2,13 +2,13 @@
 
 # Capture Smooth
 
-**Your 30 fps console game, shown at 60 to 90 fps on your PC.** Capture Smooth reads your capture card, generates the missing frames on your graphics card with AI, and shows the result full screen. No mod, nothing to install on the console. Free and open source (MIT).
+**Your 30 fps console game, shown at up to 120 fps on your PC.** Capture Smooth reads your capture card, generates the missing frames on your graphics card with AI, and shows the result full screen. No mod, nothing to install on the console. Free and open source (MIT).
 
-**▶ [See the videos and compare yourself](https://d3ita.github.io/capture-smooth/)** · **[Download for Windows](../../releases/latest)** · *[Version française plus bas.](#français)*
+**▶ [See the videos and compare yourself](https://d3ita.github.io/capture-smooth/)** · **[Download for Windows (one-click installer)](https://github.com/d3Ita/capture-smooth/releases/latest/download/CaptureSmooth-Setup.exe)** · *[Version française plus bas.](#français)*
 
-[![Capture Smooth at 90 fps, next to the console's 30 fps](docs/media/split_90fps_poster.jpg)](https://d3ita.github.io/capture-smooth/)
+[![Capture Smooth at 120 fps, next to the console's 30 fps](docs/media/split_120fps_poster.jpg)](https://d3ita.github.io/capture-smooth/)
 
-*Left: the console's own 30 fps. Right: Capture Smooth at 90 fps. [Watch it move](https://d3ita.github.io/capture-smooth/).*
+*Left: the console's own 30 fps. Right: Capture Smooth at 120 fps. [Watch it move](https://d3ita.github.io/capture-smooth/).*
 
 | The app | The settings |
 |---|---|
@@ -20,7 +20,7 @@
 
 - **AI frame generation, from the video alone.** NVIDIA Frame Generation on RTX cards (optional download, under NVIDIA's licence), or RIFE 4.6, built in. It needs no game engine data, so any console game works.
 - **Closer to the real frames.** On GTA 6, NVIDIA Frame Generation rebuilt real frames more faithfully than RIFE on 71 of 89 test frames, and about 3 ms faster per frame.
-- **Low latency.** About 30 ms added at 90 fps. The frames go from the AI to the screen on the graphics card, evenly paced. Late frames are dropped, so nothing waits in a queue. If the card cannot hold ×3, it switches to an even ×2 by itself.
+- **Low latency.** About 33 ms added for 30 → 120 fps. The frames go from the AI to the screen on the graphics card, evenly paced. Late frames are dropped, so nothing waits in a queue. If the card cannot hold ×4, it uses fewer, evenly spaced frames by itself.
 - **A cleaner picture, still true to the game.**
   - **Picture effects** (E key): debanding for skies and fog, a little local contrast for textures, vibrance that spares skin tones. About 0.1 ms per frame at 1440p.
   - **Scene cuts** are shown directly, not blended.
@@ -37,22 +37,28 @@
 
 | Game | Mode | Displayed | AI per frame | Added latency |
 |---|---|---|---|---|
+| 30 fps | **×4, NVIDIA Frame Generation** | **120 fps** | ~4 ms | ~33 ms |
 | 30 fps | ×3, NVIDIA Frame Generation | 90 fps | ~4 ms | ~30 ms |
 | 30 fps | ×2, NVIDIA Frame Generation | 60 fps | ~4 ms | ~25 ms |
 | 60 fps | ×2, NVIDIA Frame Generation | 120 fps | ~4 ms | ~15 ms |
-| 30 fps | ×3, RIFE (built in, NVIDIA) | 90 fps | ~7 ms | ~32 ms |
-| 30 fps | ×2, DirectML (AMD, Intel) | 60 fps | ~16 ms | ~36 ms |
+| 30 fps | ×4, RIFE (built in, NVIDIA) | 120 fps | ~7 ms | ~35 ms |
+| 30 fps | ×2, DirectML (AMD, Intel) | 60 fps | ~16 ms | ~37 ms |
 
 The added latency is mostly unavoidable: an in-between frame needs the *next* real frame. Press **D** in game for the measured time of each stage.
 
 ## Download
 
-Get the latest [release](../../releases):
+**[⬇ CaptureSmooth-Setup.exe](https://github.com/d3Ita/capture-smooth/releases/latest/download/CaptureSmooth-Setup.exe)** (2 MB)
 
-- **NVIDIA** (fastest): for GeForce **RTX 20, 30, 40 and 50** series and **GTX 16** series, with a recent driver. It also contains the DirectML engine and switches to it by itself on any other card. CUDA is included, so the installer is large and comes in **3 files**: put `CaptureSmooth-<version>-NVIDIA-Setup.exe` and its two `.bin` files in the same folder, then run the Setup.exe.
-- **DirectML**: a single ~115 MB `Setup.exe`, for any DirectX 12 graphics card (AMD Radeon, Intel Arc, older NVIDIA such as the GTX 10 series).
+1. Open the file. It recognises your graphics card.
+2. Click **Install**. It downloads the right version, checks it, installs it and opens the app.
 
-The installers need no administrator rights, add Start menu and desktop shortcuts, and uninstall from Windows settings.
+It needs no administrator rights, adds Start menu and desktop shortcuts, and uninstalls from Windows settings. The two versions it can install:
+
+- **NVIDIA** (fastest, 2.8 GB): GeForce **RTX 20, 30, 40 and 50** and **GTX 16** series, with a recent driver. CUDA is included. It also contains the DirectML engine and switches to it by itself on any other card.
+- **DirectML** (115 MB): any DirectX 12 graphics card (AMD Radeon, Intel Arc, older NVIDIA such as the GTX 10 series).
+
+Without Internet on the gaming PC, take the full installers from the [release](../../releases/latest): DirectML is a single `Setup.exe`; NVIDIA is a `Setup.exe` and two `.bin` files to put in the same folder (GitHub limits files to 2 GB). Unattended: `CaptureSmooth-Setup.exe /VERYSILENT` (`/EDITION=nvidia` or `/EDITION=directml` to choose).
 
 > **"Windows protected your PC"?** The exe is not code-signed (a certificate costs money), so Windows SmartScreen warns about it the first time. Click **More info → Run anyway**. The full source code is in this repository.
 
@@ -70,10 +76,12 @@ Then press **Lancer le jeu**. Your choices are remembered. Options passed on the
 
 | Console output | Game | Smoothness first | Latency first |
 |---|---|---|---|
-| 1440p or 4K | 30 fps | 90 fps | 60 fps |
+| 1440p or 4K | 30 fps | 120 fps* | 60 fps |
 | 1440p or 4K | 60 fps | 120 fps | 120 fps |
-| 1080p | 30 fps | 90 fps | 60 fps |
+| 1080p | 30 fps | 120 fps* | 60 fps |
 | 1080p | 60 fps | 120 fps | 120 fps |
+
+\* ×4 with the NVIDIA version on a screen of 120 Hz or more (best on 120 or 240 Hz, or with G-Sync / FreeSync); otherwise ×3, 90 fps. A card that cannot hold it uses fewer frames by itself. Keys 2, 3 and 4 change it in game.
 
 **Keys:** Esc quit · **B original picture (every improvement off, to compare)** · **E picture effects on/off** · Space interpolation on/off · 2 / 3 / 4 multiplier · S sharpening · H HUD protection · F1 or I counter · M sound · F sharp/bilinear scaling · C BT.709/BT.601 colours · D time of each stage · U AI upscaling · N compression clean-up · F2 / F3 sound earlier / later
 
@@ -172,24 +180,33 @@ python smooth.py --res 1440p --x 3
 
 ## Français
 
-**Ton jeu console à 30 fps, affiché de 60 à 90 fps sur ton PC.** Capture Smooth lit ton boîtier de capture, génère les images manquantes sur ta carte graphique avec l'IA et affiche le résultat en plein écran. Aucun mod, rien à installer sur la console. Gratuit et open source (MIT).
+**Ton jeu console à 30 fps, affiché jusqu'à 120 fps sur ton PC.** Capture Smooth lit ton boîtier de capture, génère les images manquantes sur ta carte graphique avec l'IA et affiche le résultat en plein écran. Aucun mod, rien à installer sur la console. Gratuit et open source (MIT).
 
 **▶ [Voir les vidéos et comparer](https://d3ita.github.io/capture-smooth/)**
 
 **Ce qu'elle apporte :**
 
 - **Images générées par IA** : NVIDIA Frame Generation sur les cartes RTX (téléchargement facultatif, sous licence NVIDIA), ou RIFE, intégré. Sur GTA 6, NVIDIA était plus proche de la vraie image sur 71 images de test sur 89, et environ 3 ms plus rapide par image.
-- **Faible latence** : environ 30 ms ajoutées à 90 fps. Un jeu 60 fps passe à 120 fps avec environ 15 ms.
+- **Faible latence** : environ 33 ms ajoutées pour passer de 30 à 120 fps (×4, RTX 4070 SUPER). Un jeu 60 fps passe à 120 fps avec environ 15 ms.
 - **Effets d'image légers** (touche E) : moins de bandes dans les ciels, plus de relief, couleurs ravivées, tons chair gardés.
 - **Couleurs HD justes** et mise à l'échelle plus nette.
 - **PS Remote Play** possible sans boîtier, avec agrandissement par IA.
 - **Comparaison en une touche** : B montre l'image d'origine de la console, E coupe les effets.
 - **Fenêtre moderne**, hors ligne, qui trouve ton boîtier et ta carte graphique.
 
-**Installation :** télécharge la [release](../../releases).
+**Installation en un clic : [⬇ CaptureSmooth-Setup.exe](https://github.com/d3Ita/capture-smooth/releases/latest/download/CaptureSmooth-Setup.exe)** (2 Mo)
 
-- **NVIDIA** : la plus rapide, pour les GeForce **RTX 20, 30, 40 et 50** et **GTX 16**. Sur une autre carte, elle passe toute seule au moteur DirectML. L'installateur fait **3 fichiers** : mets le `Setup.exe` et ses deux `.bin` dans le même dossier, puis lance le `Setup.exe`.
-- **DirectML** : un seul `Setup.exe` d'environ 115 Mo, pour toutes les cartes graphiques (AMD Radeon, Intel Arc, anciennes NVIDIA comme les GTX 10).
+1. Ouvre le fichier : il reconnaît ta carte graphique.
+2. Clique sur **Installer** : il télécharge la bonne version, la vérifie, l'installe et ouvre l'appli.
+
+Aucun droit administrateur nécessaire. Les deux versions qu'il peut installer :
+
+- **NVIDIA** (la plus rapide, 2,8 Go) : GeForce **RTX 20, 30, 40 et 50** et **GTX 16**. Sur une autre carte, elle passe toute seule au moteur DirectML.
+- **DirectML** (115 Mo) : toutes les cartes graphiques (AMD Radeon, Intel Arc, anciennes NVIDIA comme les GTX 10).
+
+Sans Internet sur le PC de jeu, prends les installateurs complets dans la [release](../../releases/latest) (pour NVIDIA : le `Setup.exe` et ses deux `.bin` dans le même dossier).
+
+**Fluidité maximale** affiche un jeu 30 fps en **120 fps** (×4) avec la version NVIDIA et un écran de 120 Hz ou plus (idéal en 120 ou 240 Hz, ou avec G-Sync / FreeSync), sinon en 90 fps (×3). Les touches 2, 3 et 4 changent le multiplicateur en jeu.
 
 > **« Windows a protégé votre ordinateur » ?** L'exe n'est pas signé (un certificat est payant), donc Windows SmartScreen prévient au premier lancement. Clique sur **Informations complémentaires → Exécuter quand même**. Tout le code source est dans ce dépôt.
 
