@@ -50,7 +50,7 @@ The added latency is mostly unavoidable: an in-between frame needs the *next* re
 Get the latest [release](../../releases):
 
 - **NVIDIA** (fastest): for GeForce **RTX 20, 30, 40 and 50** series and **GTX 16** series, with a recent driver. It also contains the DirectML engine and switches to it by itself on any other card. CUDA is included, so the installer is large and comes in **3 files**: put `CaptureSmooth-<version>-NVIDIA-Setup.exe` and its two `.bin` files in the same folder, then run the Setup.exe.
-- **DirectML**: a single ~100 MB `Setup.exe`, for any DirectX 12 graphics card (AMD Radeon, Intel Arc, older NVIDIA such as the GTX 10 series).
+- **DirectML**: a single ~115 MB `Setup.exe`, for any DirectX 12 graphics card (AMD Radeon, Intel Arc, older NVIDIA such as the GTX 10 series).
 
 The installers need no administrator rights, add Start menu and desktop shortcuts, and uninstall from Windows settings.
 
@@ -189,7 +189,7 @@ python smooth.py --res 1440p --x 3
 **Installation :** télécharge la [release](../../releases).
 
 - **NVIDIA** : la plus rapide, pour les GeForce **RTX 20, 30, 40 et 50** et **GTX 16**. Sur une autre carte, elle passe toute seule au moteur DirectML. L'installateur fait **3 fichiers** : mets le `Setup.exe` et ses deux `.bin` dans le même dossier, puis lance le `Setup.exe`.
-- **DirectML** : un seul `Setup.exe` d'environ 100 Mo, pour toutes les cartes graphiques (AMD Radeon, Intel Arc, anciennes NVIDIA comme les GTX 10).
+- **DirectML** : un seul `Setup.exe` d'environ 115 Mo, pour toutes les cartes graphiques (AMD Radeon, Intel Arc, anciennes NVIDIA comme les GTX 10).
 
 > **« Windows a protégé votre ordinateur » ?** L'exe n'est pas signé (un certificat est payant), donc Windows SmartScreen prévient au premier lancement. Clique sur **Informations complémentaires → Exécuter quand même**. Tout le code source est dans ce dépôt.
 
