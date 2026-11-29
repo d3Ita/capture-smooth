@@ -19,7 +19,7 @@ from qtpy.QtWidgets import (
     QProgressBar, QPushButton, QScrollArea, QSizePolicy, QSlider, QStackedWidget, QVBoxLayout, QWidget,
 )
 
-from launcher import DEFAULTS, load, nvidia_build, save, to_args, vfg_installed
+from launcher import DEFAULTS, DELAY_RIFE, DELAY_VFG, load, multiplier, nvidia_build, save, to_args, vfg_installed
 
 # GeForce-like look (the style only, no NVIDIA name or logo): near-black panels, lime green accent with black
 # text on it, square corners, uppercase headings in Bahnschrift (a DIN-like font that ships with Windows).
@@ -98,8 +98,8 @@ def gpu_name():
 
 def estimate(game, mult, vfg):
     """Shown fps and added delay, measured with the test picture at 1440p on an RTX 4070 SUPER."""
-    x = (3 if game == 30 else 2) if mult == "max" else 2
-    table = {(30, 3): 30, (30, 2): 25, (60, 2): 15} if vfg else {(30, 3): 32, (30, 2): 27, (60, 2): 18}
+    x = multiplier(game, mult)
+    table = DELAY_VFG if vfg else DELAY_RIFE
     return game * x, table.get((game, x), 25)
 
 

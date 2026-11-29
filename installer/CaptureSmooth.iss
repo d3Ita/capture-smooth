@@ -7,7 +7,7 @@
 #ifndef Edition
   #define Edition "NVIDIA"
 #endif
-#define AppVer "1.5.0"
+#define AppVer "1.6.0"
 #define ExeName "CaptureSmooth-" + Edition + ".exe"
 
 [Setup]

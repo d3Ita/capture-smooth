@@ -5,12 +5,12 @@ its picture effects (present.py), rendered off-screen.
     python tools/render_demo.py --raw demo_raw --out docs/media [--start 3] [--seconds 12]
 
 Writes (1080p unless said):
-  full_30fps.mp4 / full_90fps.mp4   the same moment, the console's picture and Capture Smooth x3
-  split_90fps.mp4                   left half console, right half Capture Smooth
+  full_30fps.mp4 / full_120fps.mp4  the same moment, the console's picture and Capture Smooth x4
+  split_120fps.mp4                  left half console, right half Capture Smooth
   compare_60fps.mp4                 side by side, x2, visible on any screen
-  compare_slowmo.mp4                side by side at 1/4 speed, x8
+  compare_slowmo.mp4                side by side at 1/4 speed, x4 (what 120 fps shows, slowed down)
   effects_off.jpg / effects_on.jpg  one frame without and with the picture effects
-  strip_0..3.jpg, og.jpg, *_poster.jpg
+  strip_0..4.jpg, og.jpg, *_poster.jpg
 Needs imageio-ffmpeg (pip install imageio-ffmpeg) for H.264 that browsers play.
 """
 import argparse
@@ -32,6 +32,8 @@ from engines import CudaEngine, VfgEngine, vfg_available  # noqa: E402
 from present import FX_DEFAULTS  # noqa: E402
 
 GAME_FPS = 30
+MULT = 4  # 30 -> 120 fps
+SHOWN = GAME_FPS * MULT
 OUT_W, OUT_H = 1920, 1080
 GREEN = (118, 185, 0)
 
@@ -144,6 +146,8 @@ def main():
     ap.add_argument("--out", default=str(ROOT / "docs" / "media"))
     ap.add_argument("--start", type=float, default=0, help="start in the recording (seconds)")
     ap.add_argument("--seconds", type=float, default=12)
+    ap.add_argument("--crf", type=int, default=24, help="quality of the 1080p videos (lower is better and bigger)")
+    ap.add_argument("--strip", type=int, default=-1, help="game frame that starts the strip (default: a fast one)")
     ap.add_argument("--slow-seconds", type=float, default=3)
     ap.add_argument("--only", nargs="*", default=[], help="full split side slow images (default: all)")
     args = ap.parse_args()
@@ -160,26 +164,26 @@ def main():
     n = min(int(args.seconds * GAME_FPS), len(files) - 1)
 
     if "full" in want:
-        v30 = Video(out / "full_30fps.mp4", OUT_W, OUT_H, 30, poster=out / "full_poster.jpg")
-        v90 = Video(out / "full_90fps.mp4", OUT_W, OUT_H, 90)
+        v30 = Video(out / "full_30fps.mp4", OUT_W, OUT_H, 30, crf=args.crf, poster=out / "full_poster.jpg")
+        vx = Video(out / f"full_{SHOWN}fps.mp4", OUT_W, OUT_H, SHOWN, crf=args.crf)
         for i in range(n):
             v30.write(p.original(i))
-            for k in range(3):
-                v90.write(p.smooth(i, k / 3))
-        v30.close(); v90.close()
-        print("full_30fps.mp4, full_90fps.mp4", flush=True)
+            for k in range(MULT):
+                vx.write(p.smooth(i, k / MULT))
+        v30.close(); vx.close()
+        print(f"full_30fps.mp4, full_{SHOWN}fps.mp4", flush=True)
     if "split" in want:
-        v = Video(out / "split_90fps.mp4", OUT_W, OUT_H, 90, poster=out / "split_90fps_poster.jpg")
+        v = Video(out / f"split_{SHOWN}fps.mp4", OUT_W, OUT_H, SHOWN, crf=args.crf, poster=out / f"split_{SHOWN}fps_poster.jpg")
         for i in range(n):
             o = p.original(i)
-            for k in range(3):
-                f = p.smooth(i, k / 3)
+            for k in range(MULT):
+                f = p.smooth(i, k / MULT)
                 f[:, :OUT_W // 2] = o[:, :OUT_W // 2]
                 f[:, OUT_W // 2 - 1:OUT_W // 2 + 2] = GREEN
                 f = tag(f, "CONSOLE", "30 fps")
-                v.write(tag(f, "CAPTURE SMOOTH", "90 fps", right=True, accent=True))
+                v.write(tag(f, "CAPTURE SMOOTH", f"{SHOWN} fps", right=True, accent=True))
         v.close()
-        print("split_90fps.mp4", flush=True)
+        print(f"split_{SHOWN}fps.mp4", flush=True)
     if "side" in want:
         w2, h2 = 958, 540
         v = Video(out / "compare_60fps.mp4", 1920, h2, 60, poster=out / "compare_60fps_poster.jpg")
@@ -194,28 +198,30 @@ def main():
         print("compare_60fps.mp4", flush=True)
     if "slow" in want:
         w2, h2 = 958, 540
-        v = Video(out / "compare_slowmo.mp4", 1920, h2, 60, poster=out / "compare_slowmo_poster.jpg")
+        v = Video(out / "compare_slowmo.mp4", 1920, h2, SHOWN // 4, poster=out / "compare_slowmo_poster.jpg")
         for i in range(min(int(args.slow_seconds * GAME_FPS), len(files) - 2)):
-            o = tag(cv2.resize(p.original(i), (w2, h2), interpolation=cv2.INTER_AREA), "CONSOLE", "ralenti ×4")
-            for k in range(8):
-                s = cv2.resize(p.smooth(i, k / 8), (w2, h2), interpolation=cv2.INTER_AREA)
+            o = tag(cv2.resize(p.original(i), (w2, h2), interpolation=cv2.INTER_AREA), "CONSOLE", "30 fps, ralenti ×4")
+            for k in range(MULT):
+                s = cv2.resize(p.smooth(i, k / MULT), (w2, h2), interpolation=cv2.INTER_AREA)
                 bar = np.full((h2, 4, 3), GREEN, np.uint8)
-                v.write(np.hstack([o, bar, tag(s, "CAPTURE SMOOTH", "ralenti ×4", accent=True)]))
+                v.write(np.hstack([o, bar, tag(s, "CAPTURE SMOOTH", f"{SHOWN} fps, ralenti ×4", accent=True)]))
         v.close()
         print("compare_slowmo.mp4", flush=True)
     if "images" in want:
-        images(p, out, n)
+        images(p, out, n, args.strip)
     for f in sorted(out.iterdir()):
         print(f"  {f.name}: {f.stat().st_size / 1e6:.1f} Mo")
 
 
-def images(p, out, n):
-    # The pair of real frames with the most motion (not a cut): its two in-betweens, for the strip.
+def images(p, out, n, strip=-1):
+    # The pair of real frames with the most motion (not a cut): its in-betweens, for the strip.
     small = [cv2.resize(p.frame_rgb(i), (320, 180), interpolation=cv2.INTER_AREA).astype(np.float32) for i in range(n)]
     diffs = np.array([np.abs(small[i + 1] - small[i]).mean() for i in range(n - 1)])
     order = np.argsort(diffs)
-    i = int(order[int(len(order) * 0.9)])
-    for k, (f, _) in enumerate(((p.smooth(i, 0), 0), (p.smooth(i, 1 / 3), 0), (p.smooth(i, 2 / 3), 0), (p.smooth(i + 1, 0), 0))):
+    i = strip if strip >= 0 else int(order[int(len(order) * 0.9)])
+    print(f"frise : image {i}", flush=True)
+    for k in range(MULT + 1):
+        f = p.smooth(i, k / MULT) if k < MULT else p.smooth(i + 1, 0)
         Image.fromarray(cv2.resize(f, (960, 540), interpolation=cv2.INTER_AREA)).save(out / f"strip_{k}.jpg", quality=88)
     # Effects before / after, on the frame with the most detail in the middle of the recording.
     j = n // 2
@@ -227,10 +233,10 @@ def images(p, out, n):
     og = Image.fromarray((og * (1 - shade) + np.array([0, 0, 0], np.float32) * shade).astype(np.uint8))
     d = ImageDraw.Draw(og)
     d.text((64, 190), "CAPTURE SMOOTH", font=font(86), fill=(255, 255, 255))
-    d.text((66, 300), "30 fps console games at 90 fps", font=font(46), fill=GREEN)
+    d.text((66, 300), "30 fps console games at 120 fps", font=font(46), fill=GREEN)
     d.text((68, 366), "Free AI frame generation for your capture card", font=font(30), fill=(210, 210, 210))
     og.save(out / "og.jpg", quality=90)
-    print("strip_0..3.jpg, effects_off/on.jpg, og.jpg", flush=True)
+    print("strip_0..4.jpg, effects_off/on.jpg, og.jpg", flush=True)
 
 
 if __name__ == "__main__":

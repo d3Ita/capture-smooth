@@ -20,6 +20,35 @@ def nvidia_build():
     return importlib.util.find_spec("torch") is not None
 
 
+def screen_hz():
+    """Refresh rate of the main screen (60 if Windows does not say)."""
+    try:
+        import ctypes
+        user32, gdi32 = ctypes.WinDLL("user32"), ctypes.WinDLL("gdi32")
+        user32.GetDC.restype = ctypes.c_void_p
+        user32.ReleaseDC.argtypes = (ctypes.c_void_p, ctypes.c_void_p)
+        gdi32.GetDeviceCaps.argtypes = (ctypes.c_void_p, ctypes.c_int)
+        dc = user32.GetDC(None)
+        hz = gdi32.GetDeviceCaps(dc, 116)  # VREFRESH
+        user32.ReleaseDC(None, dc)
+        return hz if hz > 1 else 60
+    except Exception:
+        return 60
+
+
+def multiplier(game, mult):
+    """x2, x3 or x4. Best smoothness for a 30 fps game: x4 (120 fps) with the NVIDIA build on a 120 Hz or faster
+    screen, else x3. A card that cannot hold it uses fewer in-betweens by itself (automatic multiplier)."""
+    if mult != "max" or game != 30:
+        return 2
+    return 4 if nvidia_build() and screen_hz() >= 118 else 3
+
+
+# Added delay measured with the test picture at 1440p on an RTX 4070 SUPER, in ms.
+DELAY_VFG = {(30, 4): 33, (30, 3): 30, (30, 2): 25, (60, 2): 15}
+DELAY_RIFE = {(30, 4): 35, (30, 3): 33, (30, 2): 27, (60, 2): 18}
+
+
 def load():
     try:
         return {**DEFAULTS, **json.loads(SETTINGS.read_text(encoding="utf-8"))}
@@ -136,7 +165,7 @@ def vfg_dialog(root, on_done, engine):
 
 def to_args(s, test=False):
     game = int(s["game"])
-    x = (3 if game == 30 else 2) if s["mult"] == "max" else 2
+    x = multiplier(game, s["mult"])
     args = ["--res", s["res"], "--x", str(x)]
     if s.get("source") == "remoteplay" and not test:
         args += ["--source", "remoteplay"]
@@ -228,10 +257,9 @@ def choose(title="Capture Smooth"):
 
     def update_hint(*_):
         g = int(game.get())
-        x = (3 if g == 30 else 2) if mult.get() == "max" else 2
-        # Measured with the test picture at 1440p (RTX 4070 SUPER).
+        x = multiplier(g, mult.get())
         vfg = engine.get() == "vfg" and nvidia_build() and vfg_installed()
-        table = {(30, 3): 30, (30, 2): 25, (60, 2): 15} if vfg else {(30, 3): 32, (30, 2): 27, (60, 2): 18}
+        table = DELAY_VFG if vfg else DELAY_RIFE
         hint.config(text=f"Affichage : {g * x} fps  ·  retard ajouté ≈ {table.get((g, x), 25)} ms (RTX 4070 SUPER)")
 
     for v in (game, mult):
