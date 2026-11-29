@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Capture Smooth: 30 fps console games at 90 fps</title>
+<title>Capture Smooth: 30 fps console games at 90 fps, free</title>
 <meta name="description" content="Free, open-source AI frame generation for capture card feeds. Your 30 fps console games shown at 60 to 90 fps on your PC, with low latency.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
@@ -19,10 +19,10 @@
 <style>
   :root {
     color-scheme: dark;
-    --black: #000; --band: #0e0e10; --card: #151518; --card2: #1c1c20;
-    --line: #2a2a30; --line2: #3a3a42;
+    --black: #000; --band: #0b0b0b; --card: #141414; --card2: #1b1b1b;
+    --line: #2a2a2a; --line2: #3c3c3c;
     --text: #f2f2f4; --muted: #a3a3ad; --dim: #6e6e78;
-    --accent: #9d7bff; --accent2: #36d6f0; --accentDark: #6d4ce0;
+    --accent: #76b900; --accent2: #b4e34a; --accentDark: #4f7d00;
   }
   * { box-sizing: border-box; margin: 0; }
   html { scroll-behavior: smooth; scroll-padding-top: 64px; }
@@ -54,8 +54,8 @@
     font: 700 16px "Barlow Condensed", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--text);
     background: transparent; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
   .btn:hover { background: var(--text); color: #000; }
-  .btn.solid { background: var(--accent); border-color: var(--accent); color: #0b0716; }
-  .btn.solid:hover { background: #b59cff; border-color: #b59cff; }
+  .btn.solid { background: var(--accent); border-color: var(--accent); color: #0a0f00; }
+  .btn.solid:hover { background: #8fd400; border-color: #8fd400; }
   .btn.sm { height: 36px; padding: 0 16px; font-size: 14px; border-width: 1.5px; }
   .btn svg { width: 16px; height: 16px; }
   .more { display: inline-flex; align-items: center; gap: 6px; font: 700 15px "Barlow Condensed", sans-serif;
@@ -128,7 +128,7 @@
   .fill.ai { background: linear-gradient(90deg, var(--accentDark), var(--accent)); }
   .fill.ai.top { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
   .row .x { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font: 700 15px "Barlow Condensed", sans-serif;
-    letter-spacing: .06em; color: #0b0716; opacity: 0; transition: opacity .4s 1s; }
+    letter-spacing: .06em; color: #0a0f00; opacity: 0; transition: opacity .4s 1s; }
   .chart.on .row .x { opacity: 1; }
   .specs { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 28px; border: 1px solid var(--line); }
   .spec { padding: 24px 26px; border-left: 1px solid var(--line); background: var(--card); }
@@ -249,8 +249,8 @@
   .tabs { justify-content: center; }
   .tabs button { text-transform: none; letter-spacing: 0; font: 600 16px Barlow, sans-serif; }
 
-  .compare .bar { width: 3px; margin-left: -1.5px; background: var(--accent); box-shadow: 0 0 18px rgba(157, 123, 255, .7); }
-  .compare .knob { border-radius: 50%; background: var(--accent); color: #0b0716; }
+  .compare .bar { width: 3px; margin-left: -1.5px; background: var(--accent); box-shadow: 0 0 18px rgba(118, 185, 0, .6); }
+  .compare .knob { border-radius: 50%; background: var(--accent); color: #0a0f00; }
   .compare .lbl { display: none; }
   .fpsb { position: absolute; top: 50%; transform: translateY(-50%); width: 132px; background: rgba(10, 10, 12, .88);
     text-align: center; pointer-events: none; }
@@ -259,7 +259,7 @@
   .fpsb .unit { font: 700 17px Barlow, sans-serif; letter-spacing: .06em; padding-bottom: 12px; }
   .fpsb .name { font: 700 13px Barlow, sans-serif; padding: 7px 6px; background: #2a2a30; color: #e7e7ec; }
   .fpsb.r .num, .fpsb.r .unit { color: var(--accent); }
-  .fpsb.r .name { background: var(--accent); color: #0b0716; }
+  .fpsb.r .name { background: var(--accent); color: #0a0f00; }
 
   .hero, .closing, section.art { isolation: isolate; }
   section.art { position: relative; overflow: hidden; }
@@ -271,7 +271,21 @@
   section.art::before { content: ""; position: absolute; inset: 0; z-index: -1;
     background: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .35) 18%, rgba(0, 0, 0, .35) 82%, #000 100%); }
 
+
+  /* 1.5: before/after images, app screenshots */
+  .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .compare .clipL { clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); }
+  .fxtag { position: absolute; top: 18px; padding: 8px 14px; font: 700 14px "Barlow Condensed", sans-serif; letter-spacing: .1em;
+    text-transform: uppercase; background: rgba(0, 0, 0, .72); }
+  .fxtag.l { left: 18px; border-left: 3px solid #8a8a8a; } .fxtag.r { right: 18px; border-right: 3px solid var(--accent); }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+  .shots figure { border: 1px solid var(--line); background: #0b0b0b; }
+  .shots img { width: 100%; }
+  .shots figcaption { padding: 14px 16px; color: var(--muted); font-size: 15px; border-top: 1px solid var(--line); }
+
   @media (max-width: 640px) {
+    .shots { grid-template-columns: 1fr; }
+    .fxtag { font-size: 10.5px; padding: 5px 8px; top: auto; bottom: 10px; }
     .fpsb { width: 84px; } .fpsb .num { font-size: 34px; padding-top: 8px; } .fpsb .unit { font-size: 12px; padding-bottom: 6px; }
     .fpsb .name { font-size: 10.5px; padding: 4px; }
     .tabs { justify-content: flex-start; }
@@ -300,6 +314,7 @@
     .compare .knob { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
     .panel, .dcard { padding: 24px; }
     th, td { padding: 12px 10px; font-size: 14.5px; }
+    table { display: block; overflow-x: auto; }
     footer .wrap { grid-template-columns: 1fr; }
   }
 </style>
@@ -341,9 +356,9 @@
   <header class="hero">
     <video id="heroVideo" src="media/full_90fps.mp4" poster="media/full_poster.jpg" muted loop playsinline autoplay></video>
     <div class="wrap">
-      <div class="eyebrow" data-i18n="hero.eyebrow">AI frame generation for capture cards</div>
+      <div class="eyebrow" data-i18n="hero.eyebrow">Free AI frame generation for your capture card</div>
       <h1 data-i18n="hero.title">30 fps in.<br><em>90 fps</em> out.</h1>
-      <p class="lead" data-i18n="hero.lead">Capture Smooth reads your capture card and generates new frames between the real ones on your PC's graphics card. Any console, any game, no mod.</p>
+      <p class="lead" data-i18n="hero.lead">Your PS5, Xbox or Switch game runs at 30 fps. Capture Smooth shows it at 60 to 90 fps on your PC: it reads your capture card and generates the missing frames on your graphics card. No mod, nothing to install on the console.</p>
       <div class="cta">
         <a class="btn solid" href="#download"><svg><use href="#i-down"/></svg><span data-i18n="hero.dl">Download free</span></a>
         <a class="btn" href="#compare"><span data-i18n="hero.see">See the difference</span><svg><use href="#i-chev"/></svg></a>
@@ -396,7 +411,7 @@
     <div class="wrap">
       <div class="eyebrow" data-i18n="perf.k">Performance</div>
       <h2 data-i18n="perf.h">Up to 3× the frame rate</h2>
-      <p class="sub" data-i18n="perf.sub">Measured on an RTX 4070 SUPER with the console in 4K, captured at 1440p.</p>
+      <p class="sub" data-i18n="perf.sub">Added latency measured on an RTX 4070 SUPER at 1440p, with NVIDIA Frame Generation (optional download in the app).</p>
       <div class="chart" id="chart">
         <div class="panel">
           <h3 data-i18n="ch.30">30 fps game</h3>
@@ -417,18 +432,19 @@
         </div>
       </div>
       <div class="specs">
-        <div class="spec"><div class="n">~32<span> ms</span></div><div class="l" data-i18n="sp.1">added latency, 30 → 90 fps</div></div>
-        <div class="spec"><div class="n">~19<span> ms</span></div><div class="l" data-i18n="sp.2">added latency, 60 → 120 fps</div></div>
-        <div class="spec"><div class="n">7<span> ms</span></div><div class="l" data-i18n="sp.3">per AI frame at 1440p (CUDA)</div></div>
+        <div class="spec"><div class="n">~30<span> ms</span></div><div class="l" data-i18n="sp.1">added latency, 30 → 90 fps</div></div>
+        <div class="spec"><div class="n">~15<span> ms</span></div><div class="l" data-i18n="sp.2">added latency, 60 → 120 fps</div></div>
+        <div class="spec"><div class="n">~4<span> ms</span></div><div class="l" data-i18n="sp.3">per AI frame at 1440p, all included</div></div>
         <div class="spec"><div class="n">0<span> €</span></div><div class="l" data-i18n="sp.4">free, no account, no ads</div></div>
       </div>
       <table>
         <thead><tr><th data-i18n="t.game">Game</th><th data-i18n="t.mode">Mode</th><th data-i18n="t.shown">Displayed</th><th data-i18n="t.ai">AI per frame</th><th data-i18n="t.lat">Added latency</th></tr></thead>
         <tbody>
-          <tr><td>30 fps</td><td>×3 · CUDA</td><td class="up">90 fps</td><td>7 ms</td><td>~32 ms</td></tr>
-          <tr><td>30 fps</td><td>×2 · CUDA</td><td class="up">60 fps</td><td>7 ms</td><td>~26 ms</td></tr>
-          <tr><td>60 fps</td><td>×2 · CUDA</td><td class="up">120 fps</td><td>8 ms</td><td>~19 ms</td></tr>
-          <tr><td>30 fps</td><td>×3 · DirectML</td><td class="up">90 fps</td><td>15 ms</td><td>~45 ms</td></tr>
+          <tr><td>30 fps</td><td>×3 · NVIDIA Frame Generation</td><td class="up">90 fps</td><td>~4 ms</td><td>~30 ms</td></tr>
+          <tr><td>30 fps</td><td>×2 · NVIDIA Frame Generation</td><td class="up">60 fps</td><td>~4 ms</td><td>~25 ms</td></tr>
+          <tr><td>60 fps</td><td>×2 · NVIDIA Frame Generation</td><td class="up">120 fps</td><td>~4 ms</td><td>~15 ms</td></tr>
+          <tr><td>30 fps</td><td>×3 · RIFE (built in, NVIDIA cards)</td><td class="up">90 fps</td><td>~7 ms</td><td>~32 ms</td></tr>
+          <tr><td>30 fps</td><td>×2 · DirectML (AMD, Intel)</td><td class="up">60 fps</td><td>~16 ms</td><td>~36 ms</td></tr>
         </tbody>
       </table>
     </div>
@@ -438,12 +454,30 @@
     <div class="wrap">
       <div class="eyebrow" data-i18n="ai.k">Under the hood</div>
       <h2 data-i18n="ai.h">Two AI frames between every real one</h2>
-      <p class="sub" data-i18n="ai.sub">The network estimates how every pixel moves between two game frames, then draws the frames in between. Every 33 ms, three frames instead of one.</p>
+      <p class="sub" data-i18n="ai.sub">The AI estimates how every pixel moves between two game frames, then draws the frames in between. Every 33 ms, three frames instead of one.</p>
       <div class="strip">
         <div class="shot"><img src="media/strip_0.jpg" alt="" loading="lazy"><div class="tag"><span data-i18n="ai.real">Real frame</span><span>0 ms</span></div></div>
         <div class="shot ai"><img src="media/strip_1.jpg" alt="" loading="lazy"><div class="tag"><span data-i18n="ai.gen">AI frame</span><span>11 ms</span></div></div>
         <div class="shot ai"><img src="media/strip_2.jpg" alt="" loading="lazy"><div class="tag"><span data-i18n="ai.gen">AI frame</span><span>22 ms</span></div></div>
         <div class="shot"><img src="media/strip_3.jpg" alt="" loading="lazy"><div class="tag"><span data-i18n="ai.next">Next real frame</span><span>33 ms</span></div></div>
+      </div>
+      <div class="chart" style="margin-top:44px">
+        <div class="panel">
+          <h3 data-i18n="fid.h">Closer to the real frame</h3>
+          <div class="note" data-i18n="fid.n">GTA 6: 89 real frames rebuilt from their neighbours, compared with the true ones. Frames where each engine was closer (average 26.9 dB against 26.2 dB in moving areas).</div>
+          <div class="rows">
+            <div class="row"><div class="top"><span>RIFE 4.6</span><b>18 / 89</b></div><div class="track"><div class="fill ai" data-w="20"></div></div></div>
+            <div class="row"><div class="top"><span>NVIDIA Frame Generation</span><b>71 / 89</b></div><div class="track"><div class="fill ai top" data-w="80"></div></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="lat.h">Latency stays low</h3>
+          <div class="note" data-i18n="lat.n">Added delay at 1440p on an RTX 4070 SUPER (in milliseconds, lower is better)</div>
+          <div class="rows">
+            <div class="row"><div class="top"><span data-i18n="lat.a">30 → 90 fps, NVIDIA Frame Generation</span><b>30 ms</b></div><div class="track"><div class="fill ai top" data-w="60"></div></div></div>
+            <div class="row"><div class="top"><span data-i18n="lat.b">60 → 120 fps, NVIDIA Frame Generation</span><b>15 ms</b></div><div class="track"><div class="fill ai top" data-w="30"></div></div></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -454,12 +488,45 @@
       <div class="eyebrow" data-i18n="feat.k">Features</div>
       <h2 data-i18n="feat.h">Built for gaming. Tuned for latency.</h2>
       <div class="grid">
-        <div class="feat"><svg><use href="#i-spark"/></svg><h3 data-i18n="f1.h">AI frame generation</h3><p data-i18n="f1.p">RIFE 4.6, a state-of-the-art interpolation network. It needs nothing from the game, so it works on any video feed.</p></div>
-        <div class="feat"><svg><use href="#i-copy"/></svg><h3 data-i18n="f2.h">Duplicate detection</h3><p data-i18n="f2.p">A 30 fps game in a 60 Hz signal sends every frame twice. Copies are skipped, so AI frames only go between real ones.</p></div>
-        <div class="feat"><svg><use href="#i-zap"/></svg><h3 data-i18n="f3.h">Low latency</h3><p data-i18n="f3.p">Motion estimated at half resolution, the AI step recorded as one CUDA graph, frames paced evenly, late ones dropped.</p></div>
-        <div class="feat"><svg><use href="#i-cpu"/></svg><h3 data-i18n="f4.h">NVIDIA or any GPU</h3><p data-i18n="f4.p">A CUDA engine for GeForce RTX 20 to RTX 50, and a DirectML engine for any DirectX 12 card. The app picks the right one by itself.</p></div>
-        <div class="feat"><svg><use href="#i-sound"/></svg><h3 data-i18n="f5.h">Game sound included</h3><p data-i18n="f5.p">The capture card's audio plays on your speakers, with an optional delay to stay in sync with the picture.</p></div>
-        <div class="feat"><svg><use href="#i-sliders"/></svg><h3 data-i18n="f6.h">One-click setup</h3><p data-i18n="f6.p">Double-click, pick your console's output and the game's frame rate, press Start. Borderless full screen, fps counter on F1.</p></div>
+        <div class="feat"><svg><use href="#i-spark"/></svg><h3 data-i18n="f1.h">AI frame generation</h3><p data-i18n="f1.p">NVIDIA Frame Generation on RTX cards, or RIFE 4.6 (built in). Both work from the video alone, so any console game works.</p></div>
+        <div class="feat"><svg><use href="#i-copy"/></svg><h3 data-i18n="f2.h">Duplicate detection</h3><p data-i18n="f2.p">A 30 fps game in a 60 Hz signal sends every frame twice. Copies are skipped, even in dark scenes and in a compressed Remote Play picture.</p></div>
+        <div class="feat"><svg><use href="#i-zap"/></svg><h3 data-i18n="f3.h">Low latency</h3><p data-i18n="f3.p">About 30 ms added at 90 fps. Frames go straight from the AI to the screen on the graphics card, paced evenly.</p></div>
+        <div class="feat"><svg><use href="#i-cpu"/></svg><h3 data-i18n="f4.h">NVIDIA or any GPU</h3><p data-i18n="f4.p">An engine for GeForce RTX 20 to RTX 50 and a DirectML engine for any DirectX 12 card. The app picks the right one by itself.</p></div>
+        <div class="feat"><svg><use href="#i-sound"/></svg><h3 data-i18n="f5.h">Sound in sync</h3><p data-i18n="f5.p">The capture card's sound is delayed automatically to match the picture. F2 and F3 move it a little earlier or later.</p></div>
+        <div class="feat"><svg><use href="#i-sliders"/></svg><h3 data-i18n="f6.h">True HD colours, raw capture</h3><p data-i18n="f6.p">The card is read raw and its colours converted on the graphics card in BT.709: less work for the processor.</p></div>
+        <div class="feat"><svg><use href="#i-spark"/></svg><h3 data-i18n="f7.h">PS Remote Play, sharper</h3><p data-i18n="f7.p">No capture card? The Remote Play picture is enlarged to your screen by AI, real frames are recognised despite compression.</p></div>
+        <div class="feat"><svg><use href="#i-sliders"/></svg><h3 data-i18n="f8.h">Compare in one key</h3><p data-i18n="f8.p">B shows the console's own picture, nothing added. E turns the picture effects on and off. So you see the gain.</p></div>
+        <div class="feat"><svg><use href="#i-cpu"/></svg><h3 data-i18n="f9.h">Runs offline</h3><p data-i18n="f9.p">No account, no ads, no telemetry. The only download is the optional NVIDIA module, and only if you ask for it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="effects">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="fx.k">Picture effects</div>
+      <h2 data-i18n="fx.h">A cleaner picture, still true to the game</h2>
+      <p class="sub" data-i18n="fx.sub">Three light effects on every frame: debanding removes the bands in skies and fog, local contrast brings out textures, vibrance livens up dull colours and leaves skin tones alone. Press E in game to compare.</p>
+      <div class="compare" id="fxBox" style="--pos:50%">
+        <img class="fxon" src="media/effects_on.jpg" alt="" loading="lazy">
+        <img class="clipL" id="fxOff" src="media/effects_off.jpg" alt="" loading="lazy">
+        <div class="fxtag l" data-i18n="fx.off">Without effects</div>
+        <div class="fxtag r" data-i18n="fx.on">With effects</div>
+        <div class="bar"></div>
+        <div class="knob" aria-hidden="true"><svg><use href="#i-drag"/></svg></div>
+      </div>
+      <div class="under"><span data-i18n="cmp.hint2">Drag the handle to compare.</span><span data-i18n="fx.cost">About 0.1 ms per frame at 1440p on an RTX 4070 SUPER.</span></div>
+    </div>
+  </section>
+
+  <section id="app" class="band">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="app.k">The app</div>
+      <h2 data-i18n="app.h">A clean window, then straight to your game</h2>
+      <p class="sub" data-i18n="app.sub">It finds your capture card and graphics card, shows the result to expect, and remembers your choices. It works offline.</p>
+      <div class="shots">
+        <figure><img src="media/app_play.webp" alt="Capture Smooth, Jouer page" loading="lazy"><figcaption data-i18n="app.c1">Play: the card, GPU and AI engine it found</figcaption></figure>
+        <figure><img src="media/app_image.webp" alt="Capture Smooth, Image page" loading="lazy"><figcaption data-i18n="app.c2">Picture: sharpening, effects, HUD protection, sound</figcaption></figure>
+        <figure><img src="media/app_engine.webp" alt="Capture Smooth, AI engine page" loading="lazy"><figcaption data-i18n="app.c3">AI engine: NVIDIA Frame Generation or RIFE</figcaption></figure>
       </div>
     </div>
   </section>
@@ -471,8 +538,8 @@
       <div class="pipe">
         <div class="stage-n"><div class="k">01</div><h4 data-i18n="how.1h">Console</h4><p data-i18n="how.1p">PS5, Xbox or Switch, any game. Nothing to install on it.</p></div>
         <div class="stage-n"><div class="k">02</div><h4 data-i18n="how.2h">Capture card</h4><p data-i18n="how.2p">HDMI in, USB to the PC. 1080p or 1440p at 60 Hz.</p></div>
-        <div class="stage-n gpu"><div class="k">03 · GPU</div><h4>Capture Smooth</h4><ol><li data-i18n="how.3a">Skips duplicated frames</li><li data-i18n="how.3b">Estimates the motion (RIFE)</li><li data-i18n="how.3c">Draws 1 or 2 frames in between</li></ol></div>
-        <div class="stage-n"><div class="k">04</div><h4 data-i18n="how.4h">Your screen</h4><p data-i18n="how.4p">60, 90 or 120 fps, evenly paced, with sound.</p></div>
+        <div class="stage-n gpu"><div class="k">03 · GPU</div><h4>Capture Smooth</h4><ol><li data-i18n="how.3a">Skips duplicated frames</li><li data-i18n="how.3b">Generates the frames (NVIDIA or RIFE)</li><li data-i18n="how.3c">Draws 1 or 2 frames in between, adds the picture effects</li></ol></div>
+        <div class="stage-n"><div class="k">04</div><h4 data-i18n="how.4h">Your screen</h4><p data-i18n="how.4p">60, 90 or 120 fps, evenly paced, with sound and picture effects.</p></div>
       </div>
     </div>
   </section>
@@ -488,13 +555,13 @@
           <h3>NVIDIA GeForce</h3>
           <ul>
             <li data-i18n="dl.n1">RTX 20, 30, 40, 50 and GTX 16 series, recent driver</li>
-            <li data-i18n="dl.n2">CUDA engine: 7 ms per AI frame, ~32 ms at 90 fps</li>
-            <li data-i18n="dl.n3">Installer in 3 files (2.6 GB): put them in the same folder, then run Setup.exe</li>
+            <li data-i18n="dl.n2">NVIDIA Frame Generation (optional download in the app) or RIFE, raw capture</li>
+            <li data-i18n="dl.n3">Installer in 3 files (about 2.8 GB): put them in the same folder, then run Setup.exe</li>
           </ul>
           <div class="acts">
             <a class="btn solid" href="https://github.com/d3Ita/capture-smooth/releases/latest/download/CaptureSmooth-1.5.0-NVIDIA-Setup.exe"><svg><use href="#i-down"/></svg>Setup.exe · 2 MB</a>
-            <a class="btn solid" href="https://github.com/d3Ita/capture-smooth/releases/latest/download/CaptureSmooth-1.5.0-NVIDIA-Setup-1.bin"><svg><use href="#i-down"/></svg><span data-i18n="dl.p1">Part 1</span> · 1.8 GB</a>
-            <a class="btn solid" href="https://github.com/d3Ita/capture-smooth/releases/latest/download/CaptureSmooth-1.5.0-NVIDIA-Setup-2.bin"><svg><use href="#i-down"/></svg><span data-i18n="dl.p2">Part 2</span> · 0.8 GB</a>
+            <a class="btn solid" href="https://github.com/d3Ita/capture-smooth/releases/latest/download/CaptureSmooth-1.5.0-NVIDIA-Setup-1.bin"><svg><use href="#i-down"/></svg><span data-i18n="dl.p1">Part 1</span> · 1.9 GB</a>
+            <a class="btn solid" href="https://github.com/d3Ita/capture-smooth/releases/latest/download/CaptureSmooth-1.5.0-NVIDIA-Setup-2.bin"><svg><use href="#i-down"/></svg><span data-i18n="dl.p2">Part 2</span> · 0.9 GB</a>
           </div>
         </div>
         <div class="dcard">
@@ -502,21 +569,23 @@
           <h3>DirectML</h3>
           <ul>
             <li data-i18n="dl.d1">AMD Radeon, Intel Arc, older NVIDIA (GTX 10…)</li>
-            <li data-i18n="dl.d2">Light: a single 98 MB installer</li>
-            <li data-i18n="dl.d3">About twice slower than CUDA on NVIDIA cards</li>
+            <li data-i18n="dl.d2">Light: a single 115 MB installer</li>
+            <li data-i18n="dl.d3">×2 (60 fps) on most cards; the app picks a multiplier your card can hold</li>
           </ul>
           <div class="acts">
-            <a class="btn" href="https://github.com/d3Ita/capture-smooth/releases/latest/download/CaptureSmooth-1.5.0-DirectML-Setup.exe"><svg><use href="#i-down"/></svg><span data-i18n="dl.dd">Download</span> · 98 MB</a>
+            <a class="btn" href="https://github.com/d3Ita/capture-smooth/releases/latest/download/CaptureSmooth-1.5.0-DirectML-Setup.exe"><svg><use href="#i-down"/></svg><span data-i18n="dl.dd">Download</span> · 115 MB</a>
           </div>
         </div>
       </div>
       <div class="steps">
         <div class="step"><h3 data-i18n="s1.h">Close OBS</h3><p data-i18n="s1.p">OBS and your capture card's software lock the device. Close them before starting.</p></div>
-        <div class="step"><h3 data-i18n="s2.h">Pick your settings</h3><p data-i18n="s2.p">Double-click the exe. Choose the resolution your console really outputs and your game's frame rate.</p></div>
-        <div class="step"><h3 data-i18n="s3.h">Play</h3><p data-i18n="s3.p">Press Start. Esc quits, Space turns the AI on and off so you can compare.</p></div>
+        <div class="step"><h3 data-i18n="s2.h">Pick your settings</h3><p data-i18n="s2.p">Double-click the app. Choose your source (capture card or Remote Play), the resolution your console outputs and your game's frame rate. Your choices are remembered.</p></div>
+        <div class="step"><h3 data-i18n="s3.h">Play</h3><p data-i18n="s3.p">Press Start. Esc quits, B shows the original picture, E turns the effects on and off, F1 the counter.</p></div>
       </div>
       <div class="keys">
         <span><kbd>ESC</kbd> <span data-i18n="k.esc">quit</span></span>
+        <span><kbd>B</kbd> <span data-i18n="k.b">original picture</span></span>
+        <span><kbd>E</kbd> <span data-i18n="k.e">picture effects</span></span>
         <span><kbd>SPACE</kbd> <span data-i18n="k.space">AI on / off</span></span>
         <span><kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> <span data-i18n="k.mult">multiplier</span></span>
         <span><kbd>F1</kbd> <span data-i18n="k.f1">fps counter</span></span>
@@ -530,9 +599,11 @@
       <div class="eyebrow">FAQ</div>
       <h2 data-i18n="faq.h">Questions</h2>
       <div class="faq">
-        <details><summary data-i18n="q1">Is this like DLSS 3 frame generation?</summary><p data-i18n="a1">Same idea, different source. DLSS 3 uses motion data from the game engine; Capture Smooth only sees the video, so it estimates the motion itself with RIFE. That is what lets it work with a console, which no PC tool can patch.</p></details>
-        <details><summary data-i18n="q2">Does it add input lag?</summary><p data-i18n="a2">A little: about 32 ms at 90 fps and 19 ms for a 60 fps game shown at 120 fps. An in-between frame needs the next real frame, so some delay is unavoidable. For competitive shooters, use ×2 or turn the AI off with Space.</p></details>
+        <details><summary data-i18n="q1">Is this like DLSS 3 frame generation?</summary><p data-i18n="a1">Same idea, different source. DLSS 3 uses motion data from the game engine; Capture Smooth only sees the video, so it estimates the motion itself with NVIDIA Frame Generation (RTX) or RIFE. That is what lets it work with a console, which no PC tool can patch.</p></details>
+        <details><summary data-i18n="q2">Does it add input lag?</summary><p data-i18n="a2">A little: about 30 ms at 90 fps and 15 ms for a 60 fps game shown at 120 fps (NVIDIA Frame Generation on an RTX 4070 SUPER). An in-between frame needs the next real frame, so some delay is unavoidable. For competitive shooters, use ×2, or Space to turn the AI off.</p></details>
         <details><summary data-i18n="q8">No capture card? Can I use PS Remote Play?</summary><p data-i18n="a8">Yes: choose "PS Remote Play" in the settings window and Capture Smooth takes the picture from the Remote Play window, without any extra hardware. But expect more latency: Remote Play compresses the picture and sends it over your network, which usually adds 50 to 100 ms on top of Capture Smooth, and the picture is compressed (1080p at most). A capture card stays the best way.</p></details>
+        <details><summary data-i18n="q9">What is NVIDIA Frame Generation here?</summary><p data-i18n="a9">It is NVIDIA's own frame generation software (the Video Effects SDK). On RTX cards it is closer to the real frames and about 3 ms faster per frame than RIFE. It is NVIDIA's software under NVIDIA's licence: it is not shipped with Capture Smooth. The app offers to download it (416 MB) after you accept NVIDIA's licence; without it, RIFE is used.</p></details>
+        <details><summary data-i18n="q10">Will it change the look of my game?</summary><p data-i18n="a10">The default picture effects are light on purpose: debanding, a little local contrast and vibrance, staying true to the game. Press B to see the console's original picture and E to turn the effects off; set their strength in the app's Picture page.</p></details>
         <details><summary data-i18n="q3">Which capture cards work?</summary><p data-i18n="a3">Any card Windows sees as a camera (USB video class or DirectShow): Elgato HD60 X, 4K X, Cam Link, AVerMedia Live Gamer, and most generic HDMI-to-USB cards. It was developed on an Elgato HD60 X.</p></details>
         <details><summary data-i18n="q4">My console refuses 1440p. What can I do?</summary><p data-i18n="a4">The console only offers resolutions supported by the screen plugged into the card's HDMI passthrough. In your capture card's software, set the EDID to "internal", unplug and plug the console again, and 1440p (or 4K) appears. A 4K output works too: the card downscales it.</p></details>
         <details><summary data-i18n="q5">Why do I get a black screen or "invalid resolution"?</summary><p data-i18n="a5">Capture cards cannot upscale. If you choose 1440p while the console sends 1080p, the card shows an error picture. Pick the resolution the console really outputs.</p></details>
@@ -564,16 +635,16 @@
       <a href="https://github.com/d3Ita/capture-smooth/blob/main/LICENSE">MIT</a>
       <a href="https://github.com/d3Ita/capture-smooth/blob/main/THIRD_PARTY.md" data-i18n="foot.credits">Credits</a>
     </div>
-    <div class="legal" data-i18n="foot.legal">Capture Smooth is an independent open-source project. RIFE by hzwer et al. (MIT). Not affiliated with or endorsed by NVIDIA, Sony, Microsoft, Nintendo, Elgato or Rockstar Games; product names only describe compatibility. Gameplay footage: Grand Theft Auto VI © Rockstar Games, shown only to demonstrate the software.</div>
+    <div class="legal" data-i18n="foot.legal">Capture Smooth is an independent open-source project. RIFE by hzwer et al. (MIT). NVIDIA Frame Generation is NVIDIA's software, downloaded separately by the user under NVIDIA's licence. Not affiliated with or endorsed by NVIDIA, Sony, Microsoft, Nintendo, Elgato or Rockstar Games; product names only describe compatibility. Gameplay footage: Grand Theft Auto VI © Rockstar Games, shown only to demonstrate the software.</div>
   </div>
 </footer>
 
 <script>
 const FR = {
   "nav.demo": "Comparer", "nav.perf": "Performances", "nav.features": "Fonctions", "nav.how": "Fonctionnement", "nav.download": "Télécharger",
-  "hero.eyebrow": "Génération d'images par IA pour boîtier de capture",
+  "hero.eyebrow": "Génération d'images par IA, gratuite, pour ton boîtier de capture",
   "hero.title": "30 fps en entrée.<br><em>90 fps</em> à l'écran.",
-  "hero.lead": "Capture Smooth lit ton boîtier de capture et génère de nouvelles images entre les vraies, sur la carte graphique de ton PC. Toutes les consoles, tous les jeux, aucun mod.",
+  "hero.lead": "Ton jeu PS5, Xbox ou Switch tourne à 30 fps. Capture Smooth l'affiche à 60 ou 90 fps sur ton PC : il lit ton boîtier de capture et génère les images manquantes sur ta carte graphique. Aucun mod, rien à installer sur la console.",
   "hero.dl": "Télécharger gratuitement", "hero.see": "Voir la différence",
   "hero.m1": "<b>Gratuit</b> et open source (MIT)", "hero.m2": "Cartes <b>NVIDIA</b>, AMD et Intel", "hero.m3": "<b>PS5</b>, Xbox, Switch",
   "hero.live": "Capture Smooth · 90 fps · vrai gameplay",
@@ -586,39 +657,39 @@ const FR = {
   "cap.side": "À gauche 30 fps, à droite Capture Smooth en ×2 (60 fps) : visible même sur un écran 60 Hz.",
   "cap.slow": "Au ralenti, l'original répète chaque image du jeu ; Capture Smooth comble les trous avec des images IA.",
   "perf.k": "Performances", "perf.h": "Jusqu'à 3× plus d'images",
-  "perf.sub": "Mesuré sur une RTX 4070 SUPER, console en 4K, capturée en 1440p.",
+  "perf.sub": "Retard ajouté mesuré sur une RTX 4070 SUPER en 1440p, avec NVIDIA Frame Generation (téléchargement facultatif dans l'appli).",
   "ch.30": "Jeu à 30 fps", "ch.30n": "La plupart des jeux console en mode qualité", "ch.orig": "Console (original)",
   "ch.60": "Jeu à 60 fps", "ch.60n": "Modes performance, jeux de sport et de course",
-  "sp.1": "de retard ajouté, 30 → 90 fps", "sp.2": "de retard ajouté, 60 → 120 fps", "sp.3": "par image IA en 1440p (CUDA)", "sp.4": "gratuit, sans compte, sans pub",
+  "sp.1": "de retard ajouté, 30 → 90 fps", "sp.2": "de retard ajouté, 60 → 120 fps", "sp.3": "par image IA en 1440p, tout compris", "sp.4": "gratuit, sans compte, sans pub",
   "t.game": "Jeu", "t.mode": "Mode", "t.shown": "Affiché", "t.ai": "IA par image", "t.lat": "Retard ajouté",
   "ai.k": "Sous le capot", "ai.h": "Deux images IA entre chaque vraie image",
-  "ai.sub": "Le réseau estime comment chaque pixel bouge entre deux images du jeu, puis dessine les images intermédiaires. Toutes les 33 ms, trois images au lieu d'une.",
+  "ai.sub": "L'IA estime comment chaque pixel bouge entre deux images du jeu, puis dessine les images intermédiaires. Toutes les 33 ms, trois images au lieu d'une.",
   "ai.real": "Vraie image", "ai.gen": "Image IA", "ai.next": "Vraie image suivante",
   "feat.k": "Fonctions", "feat.h": "Pensé pour le jeu. Réglé pour la latence.",
-  "f1.h": "Génération d'images par IA", "f1.p": "RIFE 4.6, un réseau d'interpolation de pointe. Il n'a besoin de rien venant du jeu : il marche sur n'importe quel flux vidéo.",
-  "f2.h": "Détection des doublons", "f2.p": "Un jeu à 30 fps dans un signal 60 Hz envoie chaque image deux fois. Les copies sont ignorées : les images IA vont seulement entre les vraies.",
-  "f3.h": "Faible latence", "f3.p": "Mouvement estimé en demi-résolution, l'étape IA enregistrée en un seul CUDA graph, images régulières, les retardataires abandonnées.",
-  "f4.h": "NVIDIA ou toute carte", "f4.p": "Un moteur CUDA pour les GeForce RTX 20 à RTX 50, et un moteur DirectML pour toute carte DirectX 12. L'appli choisit toute seule le bon.",
-  "f5.h": "Le son du jeu inclus", "f5.p": "Le son du boîtier passe sur tes haut-parleurs, avec un décalage réglable pour rester synchro avec l'image.",
-  "f6.h": "Réglage en un clic", "f6.p": "Double-clic, choisis la sortie de ta console et les fps du jeu, clique sur Lancer. Plein écran sans bordure, compteur fps sur F1.",
+  "f1.h": "Génération d'images par IA", "f1.p": "NVIDIA Frame Generation sur les cartes RTX, ou RIFE 4.6 (intégré). Les deux partent de la vidéo seule : tous les jeux console fonctionnent.",
+  "f2.h": "Détection des doublons", "f2.p": "Un jeu à 30 fps dans un signal 60 Hz envoie chaque image deux fois. Les copies sont ignorées, même dans les scènes sombres et l'image compressée de Remote Play.",
+  "f3.h": "Faible latence", "f3.p": "Environ 30 ms ajoutées à 90 fps. Les images passent directement de l'IA à l'écran, sur la carte graphique, régulièrement espacées.",
+  "f4.h": "NVIDIA ou toute carte", "f4.p": "Un moteur pour les GeForce RTX 20 à RTX 50 et un moteur DirectML pour toute carte DirectX 12. L'appli choisit toute seule le bon.",
+  "f5.h": "Son synchronisé", "f5.p": "Le son du boîtier est retardé automatiquement pour suivre l'image. F2 et F3 l'avancent ou le reculent.",
+  "f6.h": "Couleurs HD justes, capture brute", "f6.p": "Le boîtier est lu brut et ses couleurs converties sur la carte graphique en BT.709 : moins de travail pour le processeur.",
   "how.k": "Fonctionnement", "how.h": "De ta console à ton écran",
   "how.1h": "Console", "how.1p": "PS5, Xbox ou Switch, n'importe quel jeu. Rien à installer dessus.",
   "how.2h": "Boîtier de capture", "how.2p": "HDMI en entrée, USB vers le PC. 1080p ou 1440p à 60 Hz.",
-  "how.3a": "Ignore les images en double", "how.3b": "Estime le mouvement (RIFE)", "how.3c": "Dessine 1 ou 2 images intermédiaires",
-  "how.4h": "Ton écran", "how.4p": "60, 90 ou 120 fps, réguliers, avec le son.",
+  "how.3a": "Ignore les images en double", "how.3b": "Génère les images (NVIDIA ou RIFE)", "how.3c": "Dessine 1 ou 2 images intermédiaires, ajoute les effets",
+  "how.4h": "Ton écran", "how.4p": "60, 90 ou 120 fps, réguliers, avec le son et les effets d'image.",
   "dl.k": "Téléchargement", "dl.h": "Télécharge Capture Smooth",
   "dl.sub": "Windows 10 ou 11, un boîtier de capture (ou PS Remote Play) et une carte graphique. Lance l'installateur, puis ouvre Capture Smooth depuis le menu Démarrer.",
-  "dl.rec": "Recommandé · le plus rapide", "dl.n1": "RTX 20, 30, 40, 50 et GTX 16, pilote à jour", "dl.n2": "Moteur CUDA : 7 ms par image IA, ~32 ms à 90 fps",
-  "dl.n3": "Installateur en 3 fichiers (2,6 Go) : mets-les dans le même dossier, puis lance Setup.exe", "dl.p1": "Partie 1", "dl.p2": "Partie 2",
-  "dl.any": "Toute carte DirectX 12", "dl.d1": "AMD Radeon, Intel Arc, anciennes NVIDIA (GTX 10…)", "dl.d2": "Léger : un seul installateur de 98 Mo",
-  "dl.d3": "Environ deux fois plus lent que CUDA sur les cartes NVIDIA", "dl.dd": "Télécharger",
+  "dl.rec": "Recommandé · le plus rapide", "dl.n1": "RTX 20, 30, 40, 50 et GTX 16, pilote à jour", "dl.n2": "NVIDIA Frame Generation (téléchargement facultatif dans l'appli) ou RIFE, capture brute",
+  "dl.n3": "Installateur en 3 fichiers (environ 2,8 Go) : mets-les dans le même dossier, puis lance Setup.exe", "dl.p1": "Partie 1", "dl.p2": "Partie 2",
+  "dl.any": "Toute carte DirectX 12", "dl.d1": "AMD Radeon, Intel Arc, anciennes NVIDIA (GTX 10…)", "dl.d2": "Léger : un seul installateur de 115 Mo",
+  "dl.d3": "×2 (60 fps) sur la plupart des cartes ; l'appli choisit un multiplicateur que ta carte tient", "dl.dd": "Télécharger",
   "s1.h": "Ferme OBS", "s1.p": "OBS et le logiciel du boîtier bloquent l'appareil. Ferme-les avant de lancer.",
-  "s2.h": "Choisis tes réglages", "s2.p": "Double-clique sur l'exe. Choisis la résolution que ta console envoie vraiment et les fps de ton jeu.",
-  "s3.h": "Joue", "s3.p": "Clique sur Lancer. Échap pour quitter, Espace pour activer ou couper l'IA et comparer.",
+  "s2.h": "Choisis tes réglages", "s2.p": "Double-clique sur l'appli. Choisis ta source (boîtier ou Remote Play), la résolution que ta console envoie et les fps de ton jeu. Tes choix sont mémorisés.",
+  "s3.h": "Joue", "s3.p": "Clique sur Lancer. Échap quitte, B montre l'image d'origine, E active ou coupe les effets, F1 le compteur.",
   "k.esc": "quitter", "k.space": "IA on / off", "k.mult": "multiplicateur", "k.f1": "compteur fps", "k.m": "son",
   "faq.h": "Questions",
-  "q1": "C'est comme la génération d'images du DLSS 3 ?", "a1": "Même idée, source différente. Le DLSS 3 utilise les données de mouvement du moteur du jeu ; Capture Smooth ne voit que la vidéo, donc il estime le mouvement lui-même avec RIFE. C'est ce qui lui permet de marcher avec une console, qu'aucun outil PC ne peut modifier.",
-  "q2": "Est-ce que ça ajoute de la latence ?", "a2": "Un peu : environ 32 ms à 90 fps, et 19 ms pour un jeu 60 fps affiché à 120 fps. Une image intermédiaire a besoin de la vraie image suivante, donc un petit retard est inévitable. Pour les jeux de tir compétitifs, utilise ×2 ou coupe l'IA avec Espace.",
+  "q1": "C'est comme la génération d'images du DLSS 3 ?", "a1": "Même idée, source différente. Le DLSS 3 utilise les données de mouvement du moteur du jeu ; Capture Smooth ne voit que la vidéo, donc il estime le mouvement lui-même avec NVIDIA Frame Generation (RTX) ou RIFE. C'est ce qui lui permet de marcher avec une console, qu'aucun outil PC ne peut modifier.",
+  "q2": "Est-ce que ça ajoute de la latence ?", "a2": "Un peu : environ 30 ms à 90 fps et 15 ms pour un jeu 60 fps affiché à 120 fps (NVIDIA Frame Generation sur une RTX 4070 SUPER). Une image intermédiaire a besoin de la vraie image suivante, donc un petit retard est inévitable. Pour les jeux de tir compétitifs, utilise ×2, ou Espace pour couper l'IA.",
   "q8": "Pas de boîtier de capture ? Je peux utiliser PS Remote Play ?", "a8": "Oui : choisis « PS Remote Play » dans la fenêtre de réglages et Capture Smooth prend l'image dans la fenêtre de Remote Play, sans matériel en plus. Mais attends-toi à plus de latence : Remote Play compresse l'image et l'envoie par ton réseau, ce qui ajoute en général 50 à 100 ms en plus de Capture Smooth, et l'image est compressée (1080p au maximum). Le boîtier de capture reste la meilleure solution.",
   "q3": "Quels boîtiers de capture marchent ?", "a3": "Tout boîtier que Windows voit comme une caméra (UVC ou DirectShow) : Elgato HD60 X, 4K X, Cam Link, AVerMedia Live Gamer, et la plupart des boîtiers HDMI-USB génériques. L'appli a été développée sur un Elgato HD60 X.",
   "q4": "Ma console refuse le 1440p. Que faire ?", "a4": "La console ne propose que les résolutions de l'écran branché sur la sortie HDMI du boîtier. Dans le logiciel du boîtier, mets l'EDID sur « interne », débranche et rebranche la console, et le 1440p (ou la 4K) apparaît. La sortie 4K marche aussi : le boîtier la réduit.",
@@ -627,7 +698,38 @@ const FR = {
   "q6": "C'est vraiment gratuit ?", "a6": "Oui. Le code est sous licence MIT, le modèle IA (RIFE) aussi, et il n'y a rien à acheter ni de compte à créer.",
   "final.k": "Téléchargement gratuit", "final.h": "Donne à tes jeux console les fps qu'ils méritent", "final.src": "Code source",
   "foot.rel": "Versions", "foot.credits": "Crédits",
-  "foot.legal": "Capture Smooth est un projet open source indépendant. RIFE par hzwer et al. (MIT). Sans lien avec NVIDIA, Sony, Microsoft, Nintendo, Elgato ou Rockstar Games, et non approuvé par eux ; les noms de produits indiquent seulement la compatibilité. Images de jeu : Grand Theft Auto VI © Rockstar Games, montrées uniquement pour présenter le logiciel.",
+  "foot.legal": "Capture Smooth est un projet open source indépendant. RIFE par hzwer et al. (MIT). NVIDIA Frame Generation est un logiciel de NVIDIA, téléchargé séparément par l'utilisateur sous la licence de NVIDIA. Sans lien avec NVIDIA, Sony, Microsoft, Nintendo, Elgato ou Rockstar Games, et non approuvé par eux ; les noms de produits indiquent seulement la compatibilité. Images de jeu : Grand Theft Auto VI © Rockstar Games, montrées uniquement pour présenter le logiciel.",
+  "fid.h": "Plus proche de la vraie image",
+  "fid.n": "GTA 6 : 89 vraies images recréées depuis leurs voisines, comparées aux originales. Images où chaque moteur était plus proche (moyenne 26,9 dB contre 26,2 dB dans les zones en mouvement).",
+  "lat.h": "La latence reste faible",
+  "lat.n": "Retard ajouté en 1440p sur RTX 4070 SUPER (en millisecondes, plus bas = mieux)",
+  "lat.a": "30 → 90 fps, NVIDIA Frame Generation",
+  "lat.b": "60 → 120 fps, NVIDIA Frame Generation",
+  "fx.k": "Effets d'image",
+  "fx.h": "Une image plus propre, toujours fidèle au jeu",
+  "fx.sub": "Trois effets légers sur chaque image : le debanding enlève les bandes dans les ciels et le brouillard, le contraste local fait ressortir les textures, la vibrance ravive les couleurs ternes et garde les tons chair. Appuie sur E en jeu pour comparer.",
+  "fx.off": "Sans effets",
+  "fx.on": "Avec effets",
+  "cmp.hint2": "Fais glisser la poignée pour comparer.",
+  "fx.cost": "Environ 0,1 ms par image en 1440p sur une RTX 4070 SUPER.",
+  "app.k": "L'application",
+  "app.h": "Une fenêtre claire, puis directement ton jeu",
+  "app.sub": "Elle trouve ton boîtier et ta carte graphique, annonce le résultat attendu et retient tes choix. Elle fonctionne hors ligne.",
+  "app.c1": "Jouer : le boîtier, la carte et le moteur détectés",
+  "app.c2": "Image : netteté, effets, protection du HUD, son",
+  "app.c3": "Moteur IA : NVIDIA Frame Generation ou RIFE",
+  "f7.h": "PS Remote Play, plus net",
+  "f7.p": "Pas de boîtier ? L'image de Remote Play est agrandie par IA jusqu'à ton écran, et les vraies images sont reconnues malgré la compression.",
+  "f8.h": "Compare en une touche",
+  "f8.p": "B montre l'image d'origine de la console, sans rien ajouter. E active ou coupe les effets d'image. Tu vois donc le gain.",
+  "f9.h": "Fonctionne hors ligne",
+  "f9.p": "Aucun compte, aucune pub, aucune collecte. Le seul téléchargement est le module NVIDIA facultatif, si tu le demandes.",
+  "k.b": "image d'origine",
+  "k.e": "effets d'image",
+  "q9": "C'est quoi NVIDIA Frame Generation ici ?",
+  "a9": "C'est le logiciel de génération d'images de NVIDIA (le Video Effects SDK). Sur les cartes RTX, il est plus proche des vraies images et environ 3 ms plus rapide par image que RIFE. C'est le logiciel de NVIDIA, sous la licence de NVIDIA : il n'est pas fourni avec Capture Smooth. L'appli propose de le télécharger (416 Mo) après acceptation de la licence NVIDIA ; sans lui, RIFE est utilisé.",
+  "q10": "Est-ce que ça change l'aspect de mon jeu ?",
+  "a10": "Les effets d'image par défaut sont volontairement légers : debanding, un peu de contraste local et de vibrance, en restant fidèle au jeu. Appuie sur B pour voir l'image d'origine de la console et sur E pour couper les effets ; leur force se règle dans la page Image de l'appli.",
   "hz.ok": "Ton écran tourne à environ {hz} Hz : parfait pour voir le 90 fps.",
   "hz.low": "Ton écran tourne à environ {hz} Hz : les deux côtés se ressembleront. Essaie le ralenti plus bas.",
 };
@@ -692,6 +794,20 @@ function playCompare(on) {
 }
 watch(box, playCompare);
 
+
+// ---------- before/after slider of the picture effects
+const fxBox = document.getElementById("fxBox");
+let fxPos = 50, fxDrag = false;
+function setFx(p) { fxPos = Math.max(2, Math.min(98, p)); fxBox.style.setProperty("--pos", fxPos + "%"); }
+fxBox.addEventListener("pointerdown", e => { fxDrag = true; fxBox.setPointerCapture(e.pointerId); const r = fxBox.getBoundingClientRect(); setFx((e.clientX - r.left) / r.width * 100); });
+fxBox.addEventListener("pointermove", e => { if (fxDrag) { const r = fxBox.getBoundingClientRect(); setFx((e.clientX - r.left) / r.width * 100); } });
+fxBox.addEventListener("pointerup", () => { fxDrag = false; });
+fxBox.tabIndex = 0;
+fxBox.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") { setFx(fxPos - 4); e.preventDefault(); }
+  if (e.key === "ArrowRight") { setFx(fxPos + 4); e.preventDefault(); }
+});
+
 // ---------- more comparisons: one video, its source changes
 const tabVideo = document.getElementById("tabVideo"), tabCap = document.getElementById("tabCap");
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
@@ -705,12 +821,11 @@ document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
 watch(tabVideo, on => on ? tabVideo.play().catch(() => {}) : tabVideo.pause());
 
 // ---------- fps bars grow when the chart comes into view
-const chart = document.getElementById("chart");
-new IntersectionObserver(([e]) => {
+document.querySelectorAll(".chart").forEach(chart => new IntersectionObserver(([e]) => {
   if (!e.isIntersecting) return;
   chart.classList.add("on");
   chart.querySelectorAll(".fill").forEach(f => f.style.width = f.dataset.w + "%");
-}, { threshold: 0.3 }).observe(chart);
+}, { threshold: 0.3 }).observe(chart));
 
 // ---------- screen refresh rate
 function showHz() {
