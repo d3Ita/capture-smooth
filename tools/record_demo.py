@@ -1,7 +1,9 @@
-"""Records the capture card for the demo videos: keeps only the real game frames (duplicates dropped),
-saved as 1080p JPEGs with their capture time.
+"""Records gameplay from the capture card for the demo videos: raw NV12 read (as the app does), BT.709 colours,
+only the real game frames (repeated ones dropped), saved as JPEGs with their capture time.
 
-    python tools/record_demo.py --seconds 20 --out demo_raw
+    python tools/record_demo.py --seconds 40 --out demo_raw [--countdown 5]
+
+Only record a scene you are happy to publish. The recording stays local (demo_raw/ is not committed).
 """
 import argparse
 import json
@@ -10,61 +12,63 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import av
 import cv2
+import numpy as np
+import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from engines import dup_cpu, small_gray  # noqa: E402
-from smooth import pick_device  # noqa: E402
-
-
-def is_dup(a, b):
-    return dup_cpu(small_gray(a), small_gray(b))
+from devices import best_capture, video_devices  # noqa: E402
+from engines import CudaEngine, YuvFrame  # noqa: E402
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--seconds", type=float, default=20)
+    ap.add_argument("--seconds", type=float, default=40)
     ap.add_argument("--out", default=str(ROOT / "demo_raw"))
-    ap.add_argument("--device", default="auto")
+    ap.add_argument("--size", default="2560x1440")
+    ap.add_argument("--countdown", type=float, default=0, help="seconds before recording starts")
     args = ap.parse_args()
-
+    w, h = (int(v) for v in args.size.split("x"))
+    best = best_capture(video_devices())
+    if best is None:
+        sys.exit("Aucun boîtier trouvé.")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*.jpg"):
         old.unlink()
-    idx, name = pick_device(args.device)
-    cap = cv2.VideoCapture(idx, cv2.CAP_DSHOW)
-    cap.set(cv2.CAP_PROP_FRAME_WIDTH, 2560)
-    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 1440)
-    cap.set(cv2.CAP_PROP_FPS, 60)
-    ok, prev = cap.read()
-    if not ok:
-        sys.exit("Impossible de lire le boîtier (ferme Capture Smooth et OBS).")
-    print(f"Enregistrement de {name} pendant {args.seconds:.0f} s… joue et bouge !")
+    for s in range(int(args.countdown), 0, -1):
+        print(f"  début dans {s}…", flush=True)
+        time.sleep(1)
 
-    pool = ThreadPoolExecutor(6)
-    frames, total, dups = [], 0, 0
-    t0 = time.perf_counter()
-    prev = None
-    while time.perf_counter() - t0 < args.seconds:
-        ok, f = cap.read()
-        t = time.perf_counter() - t0
-        if not ok:
+    eng = CudaEngine((w, h), (w, h), 0.5, rife=False)  # only for its copy test and colour conversion
+    eng.thread_init()
+    cap = av.open(f"video={best[1]}", format="dshow",
+                  options={"video_size": f"{w}x{h}", "framerate": "60", "pixel_format": "nv12", "rtbufsize": "60M"})
+    print(f"Enregistrement de {best[1]} pendant {args.seconds:.0f} s : joue et bouge !", flush=True)
+    pool = ThreadPoolExecutor(8)
+    frames, total, prev, t0 = [], 0, None, time.perf_counter()
+    for pkt in cap.demux(cap.streams.video[0]):
+        if pkt.size != w * h * 3 // 2:
             continue
         total += 1
-        if prev is not None and is_dup(prev, f):
-            dups += 1
+        t = time.perf_counter() - t0
+        if t > args.seconds:
+            break
+        x = eng.upload(YuvFrame(np.frombuffer(pkt, np.uint8), "nv12", w, h, True, False))
+        if prev is not None and eng.is_dup(prev, x):
             continue
-        prev = f
+        prev = x
+        rgb = (x[0, :, :h, :w].float().permute(1, 2, 0).clamp(0, 1) * 255 + 0.5).byte().cpu().numpy()
         path = out / f"{len(frames):05d}.jpg"
-        small = cv2.resize(f, (1920, 1080), interpolation=cv2.INTER_AREA)
-        pool.submit(cv2.imwrite, str(path), small, [cv2.IMWRITE_JPEG_QUALITY, 95])
+        pool.submit(cv2.imwrite, str(path), rgb[:, :, ::-1], [cv2.IMWRITE_JPEG_QUALITY, 96])
         frames.append({"file": path.name, "t": round(t, 5)})
     pool.shutdown()
-    cap.release()
-    (out / "frames.json").write_text(json.dumps({"frames": frames, "captured": total, "dups": dups}))
-    print(f"{len(frames)} images réelles ({len(frames) / args.seconds:.1f}/s), {dups} doublons, sur {total} reçues.")
+    cap.close()
+    torch.cuda.synchronize()
+    (out / "frames.json").write_text(json.dumps({"size": [w, h], "frames": frames}))
+    print(f"{len(frames)} images réelles ({len(frames) / args.seconds:.1f} par seconde) sur {total} reçues, dans {out}")
 
 
 if __name__ == "__main__":

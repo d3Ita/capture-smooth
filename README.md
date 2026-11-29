@@ -1,52 +1,56 @@
+<p align="center"><img src="assets/logo.png" alt="Capture Smooth" width="460"></p>
+
 # Capture Smooth
 
-Free, open-source frame generation for a **capture card feed**: plug a console into a capture card, and Capture Smooth shows it full screen on your PC with **AI-generated in-between frames** (RIFE 4.6). A 30 fps game becomes 60 or 90 fps, and a 60 fps game becomes 120 fps, with low added latency.
+**Your 30 fps console game, shown at 60 to 90 fps on your PC.** Capture Smooth reads your capture card, generates the missing frames on your graphics card with AI, and shows the result full screen. No mod, nothing to install on the console. Free and open source (MIT).
 
-**▶ [See the before/after videos](https://d3ita.github.io/capture-smooth/)** · **[Download for Windows](../../releases/latest)** · *[Version française plus bas.](#français)*
+**▶ [See the videos and compare yourself](https://d3ita.github.io/capture-smooth/)** · **[Download for Windows](../../releases/latest)** · *[Version française plus bas.](#français)*
 
-[![Real frame, two AI frames, next real frame](docs/media/frames.jpg)](https://d3ita.github.io/capture-smooth/)
+[![Capture Smooth at 90 fps, next to the console's 30 fps](docs/media/split_90fps_poster.jpg)](https://d3ita.github.io/capture-smooth/)
 
-*Two consecutive real frames from a 30 fps game, and the two frames Capture Smooth generates between them (x3 → 90 fps).*
+*Left: the console's own 30 fps. Right: Capture Smooth at 90 fps. [Watch it move](https://d3ita.github.io/capture-smooth/).*
 
-[![Side by side: original 30 fps and Capture Smooth 60 fps](docs/media/compare_60fps_poster.jpg)](https://d3ita.github.io/capture-smooth/)
+| The app | The settings |
+|---|---|
+| ![Capture Smooth, the Play page](docs/media/app_play.webp) | ![Capture Smooth, the Picture page](docs/media/app_image.webp) |
 
 > Not affiliated with Sony, Microsoft, Nintendo, Elgato, Rockstar Games or NVIDIA. Product names are only used to describe compatibility. Gameplay footage: Grand Theft Auto VI © Rockstar Games, shown only to demonstrate the software.
 
 ## What it does
 
-```
-console ──HDMI──> capture card ──USB──> PC: capture → duplicate-frame detection → RIFE (GPU) → display
-                                                                 └── sound passthrough ──> speakers
-```
+- **AI frame generation, from the video alone.** NVIDIA Frame Generation on RTX cards (optional download, under NVIDIA's licence), or RIFE 4.6, built in. It needs no game engine data, so any console game works.
+- **Closer to the real frames.** On GTA 6, NVIDIA Frame Generation rebuilt real frames more faithfully than RIFE on 71 of 89 test frames, and about 3 ms faster per frame.
+- **Low latency.** About 30 ms added at 90 fps. The frames go from the AI to the screen on the graphics card, evenly paced. Late frames are dropped, so nothing waits in a queue. If the card cannot hold ×3, it switches to an even ×2 by itself.
+- **A cleaner picture, still true to the game.**
+  - **Picture effects** (E key): debanding for skies and fog, a little local contrast for textures, vibrance that spares skin tones. About 0.1 ms per frame at 1440p.
+  - **Scene cuts** are shown directly, not blended.
+  - **HUD** elements that stay still (minimap, text) are kept from the real frame.
+  - **Sharpening** is adjustable.
+- **Sharp scaling** to the screen: a Catmull-Rom shader instead of bilinear.
+- **True HD colours (BT.709)**, read straight from the card (raw capture in the NVIDIA edition).
+- **PS Remote Play too, without a capture card.** Its picture is enlarged to your screen by AI (NVIDIA module), and repeated frames are recognised despite the compression.
+- **Compare in one key.** **B** shows the console's own picture, untouched. **E** turns the picture effects off.
+- **Sound in sync.** The capture card's sound is delayed automatically to match the picture; F2 / F3 move it.
+- **A modern app** that runs offline, finds your capture card and graphics card, and remembers your choices.
 
-- **Frame interpolation with RIFE 4.6.** It works on any video, because it needs no game engine data (DLSS 3 does).
-- **Duplicate detection.** A 30 fps game in a 60 Hz signal sends every frame twice. The copies are ignored, so in-between frames are only made between real game frames.
-- **Low latency.** Frames are paced evenly, late frames are dropped, and nothing waits in a queue. If the card cannot keep up with ×3, it switches to an even ×2 by itself.
-- **Clean picture.** Scene cuts are shown directly instead of a ghostly blend, HUD elements that do not move (minimap, text) are kept from the real frame, and an adjustable contrast-adaptive sharpening (like AMD CAS / NVIDIA NIS) makes the picture crisper without halos.
-- **Two engines:**
-  - **CUDA** (PyTorch, NVIDIA): one CUDA graph per in-between frame, and the flow is estimated at half resolution with only the final warp at full resolution.
-  - **DirectML** (ONNX Runtime): works on any DirectX 12 GPU (AMD, Intel, NVIDIA).
-- **Borderless window** on the main screen. It doesn't flash when you click on another monitor, and it hides the taskbar while running.
-- **Sound** from the capture card is played on your default speakers, with an optional delay. Press **M** to mute.
-- **On-screen counter** (**F1**): displayed fps, game fps, AI time and added latency.
-
-## Measured (RTX 4070 SUPER, 2560×1440 capture)
+## Measured (RTX 4070 SUPER, 1440p)
 
 | Game | Mode | Displayed | AI per frame | Added latency |
 |---|---|---|---|---|
-| 30 fps | x3, CUDA | 90 fps | ~7 ms | ~32 ms |
-| 30 fps | x2, CUDA | 60 fps | ~7 ms | ~26 ms |
-| 60 fps | x2, CUDA | 120 fps | ~8 ms | ~19 ms |
-| 30 fps | x3, DirectML | 90 fps | ~15 ms | ~45 ms |
+| 30 fps | ×3, NVIDIA Frame Generation | 90 fps | ~4 ms | ~30 ms |
+| 30 fps | ×2, NVIDIA Frame Generation | 60 fps | ~4 ms | ~25 ms |
+| 60 fps | ×2, NVIDIA Frame Generation | 120 fps | ~4 ms | ~15 ms |
+| 30 fps | ×3, RIFE (built in, NVIDIA) | 90 fps | ~7 ms | ~32 ms |
+| 30 fps | ×2, DirectML (AMD, Intel) | 60 fps | ~16 ms | ~36 ms |
 
-The added latency is mostly unavoidable. An in-between frame needs the *next* real frame, and the real frame is shown after its in-betweens. At 30 fps with x3, that alone accounts for 22 ms.
+The added latency is mostly unavoidable: an in-between frame needs the *next* real frame. Press **D** in game for the measured time of each stage.
 
 ## Download
 
 Get the latest [release](../../releases):
 
 - **NVIDIA** (fastest): for GeForce **RTX 20, 30, 40 and 50** series and **GTX 16** series, with a recent driver. It also contains the DirectML engine and switches to it by itself on any other card. CUDA is included, so the installer is large and comes in **3 files**: put `CaptureSmooth-<version>-NVIDIA-Setup.exe` and its two `.bin` files in the same folder, then run the Setup.exe.
-- **DirectML**: a single ~100 MB `Setup.exe`, for any DirectX 12 graphics card (AMD Radeon, Intel Arc, older NVIDIA such as the GTX 10 series).
+- **DirectML**: a single ~115 MB `Setup.exe`, for any DirectX 12 graphics card (AMD Radeon, Intel Arc, older NVIDIA such as the GTX 10 series).
 
 The installers need no administrator rights, add Start menu and desktop shortcuts, and uninstall from Windows settings.
 
@@ -168,12 +172,24 @@ python smooth.py --res 1440p --x 3
 
 ## Français
 
-Génération d'images gratuite et open source pour un **boîtier de capture** : branche ta console sur un boîtier de capture, et Capture Smooth l'affiche en plein écran sur ton PC en ajoutant des **images intermédiaires créées par IA** (RIFE 4.6). Un jeu à 30 fps passe à 60 ou 90 fps, un jeu à 60 fps passe à 120 fps, avec peu de retard ajouté.
+**Ton jeu console à 30 fps, affiché de 60 à 90 fps sur ton PC.** Capture Smooth lit ton boîtier de capture, génère les images manquantes sur ta carte graphique avec l'IA et affiche le résultat en plein écran. Aucun mod, rien à installer sur la console. Gratuit et open source (MIT).
+
+**▶ [Voir les vidéos et comparer](https://d3ita.github.io/capture-smooth/)**
+
+**Ce qu'elle apporte :**
+
+- **Images générées par IA** : NVIDIA Frame Generation sur les cartes RTX (téléchargement facultatif, sous licence NVIDIA), ou RIFE, intégré. Sur GTA 6, NVIDIA était plus proche de la vraie image sur 71 images de test sur 89, et environ 3 ms plus rapide par image.
+- **Faible latence** : environ 30 ms ajoutées à 90 fps. Un jeu 60 fps passe à 120 fps avec environ 15 ms.
+- **Effets d'image légers** (touche E) : moins de bandes dans les ciels, plus de relief, couleurs ravivées, tons chair gardés.
+- **Couleurs HD justes** et mise à l'échelle plus nette.
+- **PS Remote Play** possible sans boîtier, avec agrandissement par IA.
+- **Comparaison en une touche** : B montre l'image d'origine de la console, E coupe les effets.
+- **Fenêtre moderne**, hors ligne, qui trouve ton boîtier et ta carte graphique.
 
 **Installation :** télécharge la [release](../../releases).
 
 - **NVIDIA** : la plus rapide, pour les GeForce **RTX 20, 30, 40 et 50** et **GTX 16**. Sur une autre carte, elle passe toute seule au moteur DirectML. L'installateur fait **3 fichiers** : mets le `Setup.exe` et ses deux `.bin` dans le même dossier, puis lance le `Setup.exe`.
-- **DirectML** : un seul `Setup.exe` d'environ 100 Mo, pour toutes les cartes graphiques (AMD Radeon, Intel Arc, anciennes NVIDIA comme les GTX 10).
+- **DirectML** : un seul `Setup.exe` d'environ 115 Mo, pour toutes les cartes graphiques (AMD Radeon, Intel Arc, anciennes NVIDIA comme les GTX 10).
 
 > **« Windows a protégé votre ordinateur » ?** L'exe n'est pas signé (un certificat est payant), donc Windows SmartScreen prévient au premier lancement. Clique sur **Informations complémentaires → Exécuter quand même**. Tout le code source est dans ce dépôt.
 
